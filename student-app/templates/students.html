@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Students</h3>
+    <a href="/students/new" class="btn btn-primary">+ Add Student</a>
+  </div>
+  <table class="table table-bordered bg-white">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th style="width: 160px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+          <a href="/students/{{ s.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <form action="/students/{{ s.id }}/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this student?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No students yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

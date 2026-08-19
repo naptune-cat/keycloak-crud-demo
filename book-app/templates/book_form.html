@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if book else "Add" }} Book{% endblock %}
+{% block content %}
+  <h3>{{ "Edit" if book else "Add" }} Book</h3>
+  <form method="post" action="{{ '/books/%d/edit' % book.id if book else '/books/new' }}" class="bg-white p-4 rounded border" style="max-width: 480px;">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" name="title" class="form-control" value="{{ book.title if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Author</label>
+      <input type="text" name="author" class="form-control" value="{{ book.author if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">ISBN</label>
+      <input type="text" name="isbn" class="form-control" value="{{ book.isbn if book else '' }}" required>
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/books" class="btn btn-link">Cancel</a>
+  </form>
+{% endblock %}

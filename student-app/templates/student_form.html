@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if student else "Add" }} Student{% endblock %}
+{% block content %}
+  <h3>{{ "Edit" if student else "Add" }} Student</h3>
+  <form method="post" action="{{ '/students/%d/edit' % student.id if student else '/students/new' }}" class="bg-white p-4 rounded border" style="max-width: 480px;">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" name="name" class="form-control" value="{{ student.name if student else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" value="{{ student.email if student else '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Course</label>
+      <input type="text" name="course" class="form-control" value="{{ student.course if student else '' }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/students" class="btn btn-link">Cancel</a>
+  </form>
+{% endblock %}

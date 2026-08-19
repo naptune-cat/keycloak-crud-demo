@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Books</h3>
+    <a href="/books/new" class="btn btn-success">+ Add Book</a>
+  </div>
+  <table class="table table-bordered bg-white">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th style="width: 160px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in books %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.isbn }}</td>
+        <td>
+          <a href="/books/{{ b.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <form action="/books/{{ b.id }}/delete" method="post" class="d-inline" onsubmit="return confirm('Delete this book?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No books yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

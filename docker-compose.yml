@@ -1,0 +1,100 @@
+services:
+
+  # KEYCLOAK
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: keycloak
+
+    # Keycloak configuration will be done through the Admin UI.
+    command: start-dev
+
+    environment:
+      # Loaded from local .env file
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+
+      # Browser-facing Keycloak URL
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+
+    ports:
+      - "8080:8080"
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/localhost/8080 || exit 1"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+
+  # STUDENT APP
+
+
+  student-app:
+    build: ./student-app
+    container_name: student-app
+
+    ports:
+      - "8001:8001"
+
+    environment:
+      # Internal Docker URL
+      KEYCLOAK_URL: http://keycloak:8080
+
+      # Browser-facing URL
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
+
+      KEYCLOAK_REALM: team-training
+
+      CLIENT_ID: student-app
+
+      # Loaded from local .env
+      CLIENT_SECRET: ${STUDENT_CLIENT_SECRET}
+
+      APP_URL: http://localhost:8001
+
+      OTHER_APP_URL: http://localhost:8002
+      OTHER_APP_NAME: Book Catalog
+
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+
+  # BOOK APP
+
+
+  book-app:
+    build: ./book-app
+    container_name: book-app
+
+    ports:
+      - "8002:8002"
+
+    environment:
+      # Internal Docker URL
+      KEYCLOAK_URL: http://keycloak:8080
+
+      # Browser-facing URL
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
+
+      KEYCLOAK_REALM: team-training
+
+      CLIENT_ID: book-app
+
+      # Loaded from local .env
+      CLIENT_SECRET: ${BOOK_CLIENT_SECRET}
+
+      APP_URL: http://localhost:8002
+
+      OTHER_APP_URL: http://localhost:8001
+      OTHER_APP_NAME: Student Registry
+
+    depends_on:
+      keycloak:
+        condition: service_healthy
